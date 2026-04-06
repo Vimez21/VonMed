@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f8f6;
+  --foreground: #10241b;
+  --surface: #ffffff;
+  --surface-strong: #ebf4ef;
+  --muted: #5e7368;
+  --primary: #0f766e;
+  --primary-strong: #115e59;
+  --accent: #dff3ea;
+  --border: rgba(16, 36, 27, 0.12);
+  --success: #166534;
+  --danger: #b91c1c;
+  --shadow: 0 24px 80px rgba(12, 50, 33, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 22%),
+    linear-gradient(180deg, #f6fbf8 0%, #edf5f1 100%);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(15, 118, 110, 0.18);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.app-shell::before {
+  top: 6rem;
+  left: -3rem;
+  width: 14rem;
+  height: 14rem;
+  background: rgba(20, 184, 166, 0.14);
+}
+
+.app-shell::after {
+  right: -2rem;
+  bottom: 4rem;
+  width: 16rem;
+  height: 16rem;
+  background: rgba(34, 197, 94, 0.1);
+}
