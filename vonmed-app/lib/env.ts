@@ -3,9 +3,9 @@ type SupabaseEnv = {
   publishableKey: string;
 };
 
-type OpenAIEnv = {
+type AnthropicEnv = {
   apiKey: string;
-  visionModel: string;
+  model: string;
 };
 
 export function getSupabaseEnv(): SupabaseEnv | null {
@@ -27,8 +27,8 @@ export function hasSupabaseEnv() {
   return Boolean(getSupabaseEnv());
 }
 
-export function getOpenAIEnv(): OpenAIEnv | null {
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
+export function getAnthropicEnv(): AnthropicEnv | null {
+  const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
 
   if (!apiKey) {
     return null;
@@ -36,6 +36,6 @@ export function getOpenAIEnv(): OpenAIEnv | null {
 
   return {
     apiKey,
-    visionModel: process.env.OPENAI_VISION_MODEL?.trim() || "gpt-4.1-mini",
+    model: process.env.ANTHROPIC_MODEL?.trim() || "claude-haiku-4-5",
   };
 }

@@ -166,15 +166,15 @@ export function RealtimeChat({
     <section className="rounded-[1.75rem] border border-border bg-surface">
       <div className="flex items-center justify-between border-b border-border px-5 py-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-primary">
             Chat em tempo real
           </p>
           <h3 className="mt-1 text-lg font-semibold text-foreground">
-            Conversa clinica estilo WhatsApp
+            Conversa clinica
           </h3>
         </div>
         <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-primary">
-          Realtime
+          Ao vivo
         </span>
       </div>
 
@@ -191,13 +191,13 @@ export function RealtimeChat({
               <div
                 className={`max-w-[84%] rounded-[1.5rem] px-4 py-3 text-sm leading-7 shadow-sm ${
                   isAI
-                    ? "bg-[#11261d] text-white"
+                    ? "bg-accent text-foreground"
                     : isViewer
-                      ? "bg-primary text-white"
+                      ? "bg-primary text-[#00273d]"
                       : "bg-surface-strong text-foreground"
                 }`}
               >
-                <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] opacity-75">
+                <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] opacity-75">
                   {message.senderName}
                 </p>
                 <p>{message.body}</p>
@@ -217,12 +217,12 @@ export function RealtimeChat({
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Digite a proxima mensagem clinica..."
-            className="min-h-12 flex-1 rounded-full border border-border bg-surface-strong px-4 text-sm text-foreground outline-none transition focus:border-primary"
+            className="min-h-12 flex-1 rounded-full border border-border bg-[#001b2b] px-4 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-primary"
           />
           <button
             type="submit"
             disabled={isPending}
-            className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-70"
+            className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-[#00273d] transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isPending ? "Enviando..." : "Enviar"}
           </button>

@@ -14,6 +14,7 @@ import type {
   MedicalImageAsset,
   QualityAnalysis,
 } from "@/types/platform";
+import { formatImageType } from "@/utils/format";
 
 type DraftAsset = {
   analysis: QualityAnalysis | null;
@@ -206,8 +207,8 @@ export function ImageIntakeWorkbench({
     <section className="rounded-[1.75rem] border border-border bg-surface">
       <div className="flex flex-col gap-3 border-b border-border px-5 py-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            Intake de imagem
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-primary">
+            Envio de imagem
           </p>
           <h3 className="mt-1 text-lg font-semibold text-foreground">
             Qual tipo de imagem voce vai enviar?
@@ -230,7 +231,7 @@ export function ImageIntakeWorkbench({
                 onChange={(event) =>
                   setSelectedType(event.target.value as ImageType)
                 }
-                className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary"
+                className="w-full rounded-2xl border border-border bg-[#001b2b] px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary"
               >
                 {imageTypeOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -244,7 +245,7 @@ export function ImageIntakeWorkbench({
               {guide.checklist.map((item) => (
                 <li
                   key={item}
-                  className="rounded-2xl border border-border bg-white px-4 py-3"
+                  className="rounded-2xl border border-border bg-[#001b2b] px-4 py-3"
                 >
                   {item}
                 </li>
@@ -283,8 +284,8 @@ export function ImageIntakeWorkbench({
                   {primaryAsset.file.type === "application/pdf" ? (
                     <iframe
                       src={primaryAsset.previewUrl}
-                      className="h-72 w-full bg-white"
-                      title="Preview do PDF"
+                      className="h-72 w-full bg-[#f8fbfd]"
+                      title="Pre-visualizacao do PDF"
                     />
                   ) : (
                     <Image
@@ -299,8 +300,8 @@ export function ImageIntakeWorkbench({
                 </div>
 
                 <div className="space-y-4">
-                  <div className="rounded-[1.25rem] bg-[#11261d] p-4 text-white">
-                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-200">
+                  <div className="rounded-[1.25rem] bg-[#001b2b] p-4 text-white">
+                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-primary">
                       Score real
                     </p>
                     <p className="mt-3 text-3xl font-semibold">
@@ -318,7 +319,7 @@ export function ImageIntakeWorkbench({
                     {scoreCards.map(([label, value]) => (
                       <div
                         key={label}
-                        className="rounded-2xl border border-border bg-white px-4 py-3"
+                        className="rounded-2xl border border-border bg-[#001b2b] px-4 py-3"
                       >
                         <p className="text-xs uppercase tracking-[0.18em] text-muted">
                           {label}
@@ -332,7 +333,7 @@ export function ImageIntakeWorkbench({
 
                   <ul className="space-y-2 text-sm leading-7 text-muted">
                     {(primaryAsset.analysis?.details || []).map((detail) => (
-                      <li key={detail} className="rounded-2xl bg-white px-4 py-3">
+                      <li key={detail} className="rounded-2xl bg-[#001b2b] px-4 py-3">
                         {detail}
                       </li>
                     ))}
@@ -345,7 +346,7 @@ export function ImageIntakeWorkbench({
                   type="button"
                   onClick={handleUpload}
                   disabled={isUploading}
-                  className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-70"
+                  className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-[#00273d] transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isUploading ? "Enviando..." : "Enviar para o prontuario visual"}
                 </button>
@@ -372,8 +373,8 @@ export function ImageIntakeWorkbench({
           )}
 
           {insight ? (
-            <div className="rounded-[1.5rem] border border-border bg-white p-5">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+            <div className="rounded-[1.5rem] border border-border bg-surface p-5">
+              <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-primary">
                 IA de suporte
               </p>
               <div className="mt-4 grid gap-4 xl:grid-cols-2">
@@ -427,10 +428,10 @@ export function ImageIntakeWorkbench({
                 {storedImages.map((image) => (
                   <article
                     key={image.id}
-                    className="rounded-2xl border border-border bg-white p-4"
+                    className="rounded-2xl border border-border bg-[#001b2b] p-4"
                   >
                     <p className="text-xs uppercase tracking-[0.18em] text-muted">
-                      {image.type}
+                      {formatImageType(image.type)}
                     </p>
                     <p className="mt-2 text-lg font-semibold text-foreground">
                       {image.qualityScore}/100

@@ -7,7 +7,7 @@ Plataforma de telemedicina em Next.js com:
 - chat em tempo real estilo WhatsApp
 - upload de imagens clinicas e PDF
 - score real de qualidade de imagem com TensorFlow.js
-- suporte diagnostico por imagem com OpenAI
+- suporte diagnostico por imagem com Claude Haiku
 - base SQL para consultas, mensagens, imagens e planos
 
 ## Estrutura
@@ -33,8 +33,8 @@ npm install
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
-OPENAI_API_KEY=your-openai-api-key
-OPENAI_VISION_MODEL=gpt-4.1-mini
+ANTHROPIC_API_KEY=your-anthropic-api-key
+ANTHROPIC_MODEL=claude-haiku-4-5
 ```
 
 3. Aplique a migration do Supabase:
@@ -123,3 +123,4 @@ npm run typecheck
 npm run lint
 npm run build
 ```
+

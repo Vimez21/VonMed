@@ -56,7 +56,7 @@ export async function updateSession(request: NextRequest) {
 
   if (isProtectedRoute && !isAuthenticated) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/auth";
+    redirectUrl.pathname = "/auth/login";
     redirectUrl.search = "error=auth-required";
     return NextResponse.redirect(redirectUrl);
   }

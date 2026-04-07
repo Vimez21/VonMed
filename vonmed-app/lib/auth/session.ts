@@ -46,11 +46,11 @@ export async function requireUser() {
   const authState = await getAuthState();
 
   if (!authState.isConfigured) {
-    redirect("/auth?error=configure-supabase");
+    redirect("/auth/login?error=configure-supabase");
   }
 
   if (!authState.user) {
-    redirect("/auth?error=auth-required");
+    redirect("/auth/login?error=auth-required");
   }
 
   return authState.user;

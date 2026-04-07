@@ -31,13 +31,13 @@ export async function signInAction(formData: FormData) {
   const parsed = parseSignInCredentials(formData);
 
   if (!parsed.success) {
-    redirect(`/auth?error=${parsed.errorCode}`);
+    redirect(`/auth/login?error=${parsed.errorCode}`);
   }
 
   const supabase = await createClient();
 
   if (!supabase) {
-    redirect("/auth?error=configure-supabase");
+    redirect("/auth/login?error=configure-supabase");
   }
 
   const { error } = await supabase.auth.signInWithPassword({
@@ -46,7 +46,7 @@ export async function signInAction(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/auth?error=${mapSupabaseErrorCode(error.message)}`);
+    redirect(`/auth/login?error=${mapSupabaseErrorCode(error.message)}`);
   }
 
   redirect("/dashboard");
@@ -56,13 +56,13 @@ export async function signUpAction(formData: FormData) {
   const parsed = parseSignUpCredentials(formData);
 
   if (!parsed.success) {
-    redirect(`/auth?error=${parsed.errorCode}`);
+    redirect(`/auth/criar-conta?error=${parsed.errorCode}`);
   }
 
   const supabase = await createClient();
 
   if (!supabase) {
-    redirect("/auth?error=configure-supabase");
+    redirect("/auth/criar-conta?error=configure-supabase");
   }
 
   const baseUrl = await getBaseUrl();
@@ -84,10 +84,10 @@ export async function signUpAction(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/auth?error=${mapSupabaseErrorCode(error.message)}`);
+    redirect(`/auth/criar-conta?error=${mapSupabaseErrorCode(error.message)}`);
   }
 
-  redirect("/auth?success=check-email");
+  redirect("/auth/login?success=check-email");
 }
 
 export async function signOutAction() {
@@ -97,5 +97,5 @@ export async function signOutAction() {
     await supabase.auth.signOut();
   }
 
-  redirect("/auth?success=signed-out");
+  redirect("/auth/login?success=signed-out");
 }

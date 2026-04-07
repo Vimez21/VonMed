@@ -1,9 +1,12 @@
-import OpenAI from "openai";
+import Anthropic from "@anthropic-ai/sdk";
+import type { Message } from "@anthropic-ai/sdk/resources/messages";
 import { NextResponse } from "next/server";
 
-import { getOpenAIEnv } from "@/lib/env";
+import { getAnthropicEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 import type { AIInsight, QualityAnalysis } from "@/types/platform";
+
+type AnthropicImageMediaType = "image/jpeg" | "image/png" | "image/gif" | "image/webp";
 
 function parseInsightPayload(rawText: string): AIInsight | null {
   const trimmed = rawText.trim();
@@ -48,6 +51,37 @@ function buildFallbackInsight(): AIInsight {
   };
 }
 
+function parseDataUrl(dataUrl: string) {
+  const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+
+  if (!match?.[1] || !match[2]) {
+    return null;
+  }
+
+  const mediaType = match[1];
+
+  if (
+    mediaType !== "image/jpeg" &&
+    mediaType !== "image/png" &&
+    mediaType !== "image/gif" &&
+    mediaType !== "image/webp"
+  ) {
+    return null;
+  }
+
+  return {
+    data: match[2],
+    mediaType: mediaType as AnthropicImageMediaType,
+  };
+}
+
+function extractText(response: Message) {
+  return response.content
+    .filter((block) => block.type === "text")
+    .map((block) => block.text)
+    .join("\n");
+}
+
 export async function POST(request: Request) {
   const supabase = await createClient();
 
@@ -61,7 +95,7 @@ export async function POST(request: Request) {
     }
   }
 
-  const env = getOpenAIEnv();
+  const env = getAnthropicEnv();
 
   if (!env) {
     return NextResponse.json({
@@ -84,7 +118,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const client = new OpenAI({
+  const image = parseDataUrl(payload.imageDataUrl);
+
+  if (!image) {
+    return NextResponse.json(
+      { error: "Envie uma imagem JPEG, PNG, GIF ou WebP para analise com Claude." },
+      { status: 400 },
+    );
+  }
+
+  const client = new Anthropic({
     apiKey: env.apiKey,
   });
 
@@ -101,27 +144,32 @@ Detalhes: ${payload.quality.details.join(" | ")}
 `;
 
   try {
-    const response = await client.responses.create({
-      model: env.visionModel,
-      input: [
+    const response = await client.messages.create({
+      max_tokens: 900,
+      messages: [
         {
           role: "user",
           content: [
             {
-              type: "input_text",
-              text: prompt,
+              type: "image",
+              source: {
+                type: "base64",
+                media_type: image.mediaType,
+                data: image.data,
+              },
             },
             {
-              type: "input_image",
-              detail: "auto",
-              image_url: payload.imageDataUrl,
+              type: "text",
+              text: prompt,
             },
           ],
         },
       ],
+      model: env.model,
+      stream: false,
     });
 
-    const insight = parseInsightPayload(response.output_text || "");
+    const insight = parseInsightPayload(extractText(response));
 
     return NextResponse.json({
       configured: true,

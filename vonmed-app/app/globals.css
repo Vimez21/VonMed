@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f8f6;
-  --foreground: #10241b;
-  --surface: #ffffff;
-  --surface-strong: #ebf4ef;
-  --muted: #5e7368;
-  --primary: #0f766e;
-  --primary-strong: #115e59;
-  --accent: #dff3ea;
-  --border: rgba(16, 36, 27, 0.12);
-  --success: #166534;
-  --danger: #b91c1c;
-  --shadow: 0 24px 80px rgba(12, 50, 33, 0.12);
+  --background: #00131f;
+  --foreground: #f8fbfd;
+  --surface: #00273d;
+  --surface-strong: #063651;
+  --muted: #c8d5dc;
+  --primary: #7fd6ff;
+  --primary-strong: #d7f2ff;
+  --accent: #0d4664;
+  --border: rgba(232, 244, 250, 0.16);
+  --success: #b9fbc0;
+  --danger: #ffb4a8;
+  --shadow: 0 32px 90px rgba(0, 10, 18, 0.42);
 }
 
 @theme inline {
@@ -37,15 +37,18 @@
 
 html {
   background:
-    radial-gradient(circle at top left, rgba(15, 118, 110, 0.18), transparent 28%),
-    radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 22%),
-    linear-gradient(180deg, #f6fbf8 0%, #edf5f1 100%);
+    radial-gradient(circle at top left, rgba(127, 214, 255, 0.18), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(14, 82, 117, 0.44), transparent 30%),
+    linear-gradient(160deg, #000b13 0%, #00131f 48%, #00273d 100%);
 }
 
 body {
-  background: var(--background);
+  background:
+    linear-gradient(140deg, rgba(0, 39, 61, 0.88), rgba(0, 19, 31, 0.98)),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-manrope), sans-serif;
+  text-wrap: pretty;
 }
 
 a {
@@ -58,8 +61,8 @@ a {
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px);
+  background: rgba(0, 39, 61, 0.74);
+  backdrop-filter: blur(22px);
   box-shadow: var(--shadow);
 }
 
@@ -84,7 +87,7 @@ a {
   left: -3rem;
   width: 14rem;
   height: 14rem;
-  background: rgba(20, 184, 166, 0.14);
+  background: rgba(127, 214, 255, 0.13);
 }
 
 .app-shell::after {
@@ -92,5 +95,5 @@ a {
   bottom: 4rem;
   width: 16rem;
   height: 16rem;
-  background: rgba(34, 197, 94, 0.1);
+  background: rgba(0, 39, 61, 0.62);
 }
